@@ -28,10 +28,10 @@ public class Order {
     private LocalDate orderDate;
 
     @Column(name="total_amount")
-    private LocalDate totalAmount;
+    private Double totalAmount;
 
     @Column(name="order_status")
-    private LocalDate orderStatus;
+    private String orderStatus;
 
     @OneToOne
     @JoinColumn(name = "payment_id")
