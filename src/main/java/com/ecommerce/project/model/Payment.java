@@ -1,6 +1,8 @@
 package com.ecommerce.project.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -15,7 +17,24 @@ public class Payment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private  Long paymentId;
 
-    private String paymentStatus;
+    @NotBlank
+    @Size(min = 4, message = "Payment method must be atleast of 4 Characters")
+    private String paymentMethod;
 
+    private String pgStatus;
+    private String pgPaymentId;
+    private String pgResponseMessage;
+    private String pgName;
 
+    @OneToOne(mappedBy = "payment", cascade = {CascadeType.PERSIST, CascadeType.MERGE},
+            orphanRemoval = true)
+    private Order order;
+
+    public Payment(Long paymentId, String pgStatus, String pgPaymentId, String pgResponseMessage, String pgName) {
+        this.paymentId = paymentId;
+        this.pgStatus = pgStatus;
+        this.pgPaymentId = pgPaymentId;
+        this.pgResponseMessage = pgResponseMessage;
+        this.pgName = pgName;
+    }
 }
