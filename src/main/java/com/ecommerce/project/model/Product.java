@@ -59,5 +59,8 @@ public class Product {
             orphanRemoval = true)
     private List<CartItem> cartItem = new ArrayList<>();
 
-
+    @OneToMany(mappedBy = "product",
+            cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE},
+            orphanRemoval = true)
+    private List<OrderItems> orderItems = new ArrayList<>();
 }

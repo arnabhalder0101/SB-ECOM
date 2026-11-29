@@ -61,6 +61,13 @@ public class User {
             orphanRemoval = true)
     private List<Address> addresses = new ArrayList<>();
 
+    @Getter
+    @Setter
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    @OneToMany(mappedBy = "user", cascade = {CascadeType.PERSIST, CascadeType.MERGE},
+            orphanRemoval = true)
+    private List<Order> orders = new ArrayList<>();
 
     // Because you specified mappedBy = "user" inside the User class,
     // Hibernate looks specifically for a field named user in the Product entity.
