@@ -63,9 +63,10 @@ public class CartServiceImpl implements CartService {
             */
             if (product.getProductQuantity() > quantity) {
                 cartItem.setQuantity(cartItem.getQuantity() + quantity);
+                cartItem.setProductPrice(cartItem.getQuantity() * cartItem.getProduct().getProductSpecialPrice());
                 cartItemRepository.save(cartItem);
 
-                cart.setTotalPrice(cart.getTotalPrice() + product.getProductSpecialPrice() * quantity);
+                cart.setTotalPrice(cart.getTotalPrice() + (product.getProductSpecialPrice() * quantity));
 
                 cartRepository.save(cart);
             }
@@ -86,14 +87,14 @@ public class CartServiceImpl implements CartService {
 
         newCartItem.setProduct(product);
         newCartItem.setCart(cart);
-        newCartItem.setProductPrice(product.getProductSpecialPrice());
+        newCartItem.setProductPrice(product.getProductSpecialPrice() * quantity);
         newCartItem.setQuantity(quantity);
         newCartItem.setDiscount(product.getProductDiscount());
 
         // save cartitem
         cartItemRepository.save(newCartItem);
 
-        cart.setTotalPrice(cart.getTotalPrice() + newCartItem.getProductPrice() * quantity);
+        cart.setTotalPrice(cart.getTotalPrice() + newCartItem.getProductPrice());
 
         List<CartItem> cartCartItems = cart.getCartItems();
         cartCartItems.add(newCartItem);

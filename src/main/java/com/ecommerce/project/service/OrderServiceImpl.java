@@ -66,7 +66,7 @@ public class OrderServiceImpl implements OrderService{
                 .stream().map(
                         item -> modelMapper.map(item, OrderItem.class)
                 ).toList();
-        orderItemRepository.saveAll(orderItems);
+
 
         //create a new order with payment info
         Payment payment = new Payment();
@@ -94,7 +94,7 @@ public class OrderServiceImpl implements OrderService{
         // get items from the cart into the order items
 
         // update product stocks
-        userCart.getCartItems().forEach(
+        cartItems.forEach(
                 item -> {
                     Product p = item.getProduct();
                     p.setProductQuantity(p.getProductQuantity()- item.getQuantity());
@@ -105,12 +105,19 @@ public class OrderServiceImpl implements OrderService{
                 }
         );
 
+
+
         // send order summary
         OrderDTO orderDTO = modelMapper.map(savedOrder, OrderDTO.class);
 
-        // orderItem to orderItemDTO
-        orderDTO.getOrderItems().forEach(item ->
-                orderDTO.getOrderItems().add(modelMapper.map(item, OrderItemDTO.class)));
+        // order data saving in orderitem table
+        orderItems.forEach(item -> item.setOrder(order));
+        orderItemRepository.saveAll(orderItems);
+
+//        cartRepository.deleteById(userCart.getCartId());
+//        // orderItem to orderItemDTO
+//        orderItems.forEach(item ->
+//                orderDTO.getOrderItems().add(modelMapper.map(item, OrderItemDTO.class)));
 
         return orderDTO;
     }

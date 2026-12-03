@@ -21,11 +21,12 @@ public class OrderItem {
     private Product product;
 
     @ManyToOne
-    @JoinColumn(name = "order_id", referencedColumnName = "order_id" )
+    @JoinColumn(name = "order_id" )
     private Order order;
 
     private Integer quantity;
     private double discount;
-    private double orderedProductPrice;
+    @Column(name = "ordered_product_price")
+    private double productPrice;
 
 }
