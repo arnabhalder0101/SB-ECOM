@@ -30,8 +30,8 @@ public class Payment {
             orphanRemoval = true)
     private Order order;
 
-    public Payment(Long paymentId, String pgStatus, String pgPaymentId, String pgResponseMessage, String pgName) {
-        this.paymentId = paymentId;
+    public Payment(String paymentMethod, String pgStatus, String pgPaymentId, String pgResponseMessage, String pgName) {
+        this.paymentMethod = paymentMethod;
         this.pgStatus = pgStatus;
         this.pgPaymentId = pgPaymentId;
         this.pgResponseMessage = pgResponseMessage;
