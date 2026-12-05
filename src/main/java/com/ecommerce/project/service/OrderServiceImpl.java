@@ -45,7 +45,7 @@ public class OrderServiceImpl implements OrderService{
 
     @Transactional
     @Override
-    public OrderDTO placeOrder(String email, String paymentMethod, OrderRequestDTO orderRequestDTO) {
+    public OrderDTO placeOrder(String email, OrderRequestDTO orderRequestDTO) {
         // getting user cart
         Cart userCart = cartRepository.findCartByEmail(email);
 
@@ -62,20 +62,9 @@ public class OrderServiceImpl implements OrderService{
             throw  new APIException("Cart is Empty");
         }
 
-//        List<OrderItem> orderItems = cartItems
-//                .stream().map(
-//                        item -> {
-//
-//                            OrderItem oi = modelMapper.map(item, OrderItem.class);
-//
-//                            oi.setOrder(order);
-//                            return oi;
-//                        }
-//                ).toList();
-
         //create a new order with payment info
         Payment payment = new Payment();
-        payment.setPaymentMethod(paymentMethod);
+        payment.setPaymentMethod(orderRequestDTO.getPaymentMethod());
         payment.setPgPaymentId(orderRequestDTO.getPgPaymentId());
         payment.setPgName(orderRequestDTO.getPgName());
         payment.setPgStatus(orderRequestDTO.getPgStatus());
@@ -104,11 +93,9 @@ public class OrderServiceImpl implements OrderService{
                 ).toList();
 
         order.setOrderItems(orderItems);
+        orderItemRepository.saveAll(orderItems);
 
         Order savedOrder =  orderRepository.save(order);
-
-
-        // get items from the cart into the order items
 
         // update product stocks
         cartItems.forEach(
@@ -131,12 +118,6 @@ public class OrderServiceImpl implements OrderService{
 
         // send order summary
         OrderDTO orderDTO = modelMapper.map(savedOrder, OrderDTO.class);
-
-        // order data saving in orderitem table
-        orderDTO.getOrderItems().forEach(item ->
-                modelMapper.map(order, OrderDTO.class)
-        );
-        orderItemRepository.saveAll(orderItems);
 
         return orderDTO;
     }

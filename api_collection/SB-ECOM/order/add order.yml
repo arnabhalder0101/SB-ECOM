@@ -5,13 +5,13 @@ info:
 
 http:
   method: POST
-  url: localhost:8080/api/order/users/payments/CARD
+  url: localhost:8080/api/order/users/payments/UPI
   body:
     type: json
     data: |-
       {
         "addressId": 4,
-        "paymentMethod": "CARD",
+        "paymentMethod": "UPI",
         "pgName": "Razorpay",
         "pgPaymentId": "pay_R9xK2mN8pQ4vL1",
         "pgStatus": "SUCCESS",

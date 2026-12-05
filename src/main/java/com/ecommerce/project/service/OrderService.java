@@ -8,5 +8,5 @@ import org.springframework.transaction.annotation.Transactional;
 public interface OrderService {
 
     @Transactional
-    OrderDTO placeOrder(String email, String paymentMethod, OrderRequestDTO orderRequestDTO);
+    OrderDTO placeOrder(String email, OrderRequestDTO orderRequestDTO);
 }

@@ -26,7 +26,7 @@ public class OrderController {
     {
         String email = authUtil.loggedInEmail();
 
-        OrderDTO orderDTO = orderService.placeOrder(email, paymentMethod, orderRequestDTO);
+        OrderDTO orderDTO = orderService.placeOrder(email, orderRequestDTO);
 
         return ResponseEntity.status(201).body(orderDTO);
     }
