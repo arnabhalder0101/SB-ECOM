@@ -18,7 +18,7 @@ public class Payment {
     private  Long paymentId;
 
     @NotBlank
-    @Size(min = 4, message = "Payment method must be atleast of 4 Characters")
+    @Size(min = 3, message = "Payment method must be atleast of 3 Characters")
     private String paymentMethod;
 
     private String pgStatus;

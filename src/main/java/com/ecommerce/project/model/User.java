@@ -82,7 +82,7 @@ public class User {
 
 
     @ToString.Exclude
-    @OneToOne(mappedBy = "user", cascade = {CascadeType.PERSIST, CascadeType.MERGE}, orphanRemoval = true)
+    @OneToOne(mappedBy = "user", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE}, orphanRemoval = true)
     private Cart cart;
 
     // Even though it's optional, adding private Cart cart; to your User model gives you a huge convenience: navigation from User to Cart. --> user.getCart()

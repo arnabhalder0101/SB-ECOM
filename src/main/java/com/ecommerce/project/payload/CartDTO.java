@@ -14,7 +14,7 @@ import java.util.List;
 public class CartDTO {
 
     private Long cartId;
-    private double totalPrice;
+    private Double totalPrice = (double) 0L;
     //private UserDTO user;
     private List<CartItemDTO> cartItems  = new ArrayList<>();
 }

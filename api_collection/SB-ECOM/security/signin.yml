@@ -10,7 +10,7 @@ http:
     type: json
     data: |-
       {
-        "username": "6296790017",
+        "username": "9474128147",
         "password": "adminPassword"
       }
   auth: inherit

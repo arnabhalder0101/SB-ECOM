@@ -10,8 +10,8 @@ http:
     type: json
     data: |-
       {
-          "username": "6296790017",
-          "email": "6296790017@ecomm.com",
+          "username": "9474128147",
+          "email": "9474128147@ecomm.com",
           "password": "adminPassword",
           "role": ["admin", "seller", "user"]
       }

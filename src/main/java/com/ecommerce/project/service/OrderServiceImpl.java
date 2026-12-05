@@ -62,11 +62,16 @@ public class OrderServiceImpl implements OrderService{
             throw  new APIException("Cart is Empty");
         }
 
-        List<OrderItem> orderItems = cartItems
-                .stream().map(
-                        item -> modelMapper.map(item, OrderItem.class)
-                ).toList();
-
+//        List<OrderItem> orderItems = cartItems
+//                .stream().map(
+//                        item -> {
+//
+//                            OrderItem oi = modelMapper.map(item, OrderItem.class);
+//
+//                            oi.setOrder(order);
+//                            return oi;
+//                        }
+//                ).toList();
 
         //create a new order with payment info
         Payment payment = new Payment();
@@ -77,16 +82,28 @@ public class OrderServiceImpl implements OrderService{
         payment.setPgResponseMessage(orderRequestDTO.getPgResponseMessage());
 
         payment = paymentRepository.save(payment);
-        Order order = new Order();
 
+        Order order = new Order();
         order.setPayment(payment);
         order.setOrderDate(LocalDateTime.now());
         order.setAddress(address);
         order.setEmail(email);
         order.setUser(authUtil.loggedInUser());
-        order.setOrderItems(orderItems);
         order.setOrderStatus("Order Placed");
         order.setTotalAmount(userCart.getTotalPrice());
+
+        List<OrderItem> orderItems = cartItems
+                .stream().map(
+                        item -> {
+
+                            OrderItem oi = modelMapper.map(item, OrderItem.class);
+
+                            oi.setOrder(order);
+                            return oi;
+                        }
+                ).toList();
+
+        order.setOrderItems(orderItems);
 
         Order savedOrder =  orderRepository.save(order);
 
@@ -99,25 +116,27 @@ public class OrderServiceImpl implements OrderService{
                     Product p = item.getProduct();
                     p.setProductQuantity(p.getProductQuantity()- item.getQuantity());
                     productRepository.save(p);
-
-                    // clear the cart
-                    cartService.deleteProductFromCart(userCart.getCartId(), p.getProductId());
                 }
         );
 
+        // Break bidirectional User <-> Cart link so Hibernate actually deletes the Cart
+        User user = userCart.getUser();
+        if (user != null) {
+            user.setCart(null);
+        }
+        userCart.setUser(null);
 
+        userCart.getCartItems().clear(); // triggers orphanRemoval = true on CartItem
+        cartRepository.delete(userCart);
 
         // send order summary
         OrderDTO orderDTO = modelMapper.map(savedOrder, OrderDTO.class);
 
         // order data saving in orderitem table
-        orderItems.forEach(item -> item.setOrder(order));
+        orderDTO.getOrderItems().forEach(item ->
+                modelMapper.map(order, OrderDTO.class)
+        );
         orderItemRepository.saveAll(orderItems);
-
-//        cartRepository.deleteById(userCart.getCartId());
-//        // orderItem to orderItemDTO
-//        orderItems.forEach(item ->
-//                orderDTO.getOrderItems().add(modelMapper.map(item, OrderItemDTO.class)));
 
         return orderDTO;
     }

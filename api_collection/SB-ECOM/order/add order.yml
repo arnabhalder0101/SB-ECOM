@@ -10,7 +10,7 @@ http:
     type: json
     data: |-
       {
-        "addressId": 3,
+        "addressId": 4,
         "paymentMethod": "CARD",
         "pgName": "Razorpay",
         "pgPaymentId": "pay_R9xK2mN8pQ4vL1",
