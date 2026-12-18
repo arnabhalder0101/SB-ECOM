@@ -68,6 +68,16 @@ public class User {
     @Setter
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
+    @OneToMany(mappedBy = "user", cascade = {CascadeType.PERSIST, CascadeType.MERGE},
+            orphanRemoval = true)
+    private List<Order> orders = new ArrayList<>();
+
+    // Because you specified mappedBy = "user" inside the User class,
+    // Hibernate looks specifically for a field named user in the Product entity.
+    @Getter
+    @Setter
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     @OneToMany(mappedBy = "user", // field name
             cascade = {CascadeType.MERGE, CascadeType.PERSIST}
             , orphanRemoval = true)
@@ -76,7 +86,7 @@ public class User {
     // Even though it's optional, adding private Cart cart; to your User model gives you a huge convenience: navigation from User to Cart. --> user.getCart()
 
     @ToString.Exclude
-    @OneToOne(mappedBy = "user", cascade = {CascadeType.PERSIST, CascadeType.MERGE}, orphanRemoval = true)
+    @OneToOne(mappedBy = "user", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE}, orphanRemoval = true)
     private Cart cart;
 
     // Even though it's optional, adding private Cart cart; to your User model gives you a huge convenience: navigation from User to Cart. --> user.getCart()
