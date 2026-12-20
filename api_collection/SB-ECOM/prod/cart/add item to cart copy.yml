@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: https://sb-ecom-8vsb.onrender.com/api/carts/product/2/quantity/1
+  url: https://sb-ecom-8vsb.onrender.com/api/carts/product/5/quantity/1
   auth: inherit
 
 settings:

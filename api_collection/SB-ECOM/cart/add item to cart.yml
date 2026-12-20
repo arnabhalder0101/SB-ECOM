@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: localhost:8080/api/carts/product/5/quantity/3
+  url: localhost:8080/api/carts/product/6/quantity/1
   auth: inherit
 
 settings:
