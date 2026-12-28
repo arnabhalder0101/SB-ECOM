@@ -10,10 +10,9 @@ http:
     type: json
     data: |-
       {
-        "productName": "Mouse AAA A",
-        "productPrice": 25000,
-        "productQuantity": 5,
-        "productDiscount": 10
+       
+        "productQuantity": 90,
+        "productDiscount": 65
       }
   auth: inherit
 

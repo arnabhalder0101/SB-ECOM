@@ -5,14 +5,16 @@ info:
 
 http:
   method: GET
-  url: http://localhost:8080/api/public/category?pageNumber=0&pageSize=10
+  url: http://localhost:8080/api/public/category?sortOrder=desc
   params:
     - name: pageNumber
       value: "0"
       type: query
+      disabled: true
     - name: pageSize
       value: "10"
       type: query
+      disabled: true
     - name: sortBy
       value: categoryName
       type: query
@@ -20,7 +22,6 @@ http:
     - name: sortOrder
       value: desc
       type: query
-      disabled: true
 
 settings:
   encodeUrl: true
