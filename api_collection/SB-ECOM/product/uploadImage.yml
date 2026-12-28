@@ -1,0 +1,26 @@
+info:
+  name: uploadImage
+  type: http
+  seq: 9
+
+http:
+  method: PUT
+  url: http://localhost:8080/api/admin/products/7/image
+  body:
+    type: multipart-form
+    data:
+      - name: image
+        type: file
+        value:
+          - C:\Users\Admin\Downloads\chinos.jpg
+        contentType: image/jpeg
+  auth:
+    type: bearer
+    token: ""
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

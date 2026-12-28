@@ -5,20 +5,24 @@ info:
 
 http:
   method: GET
-  url: https://sb-ecom-8vsb.onrender.com/api/public/categories/1/product?pageNumber=0&pageSize=10&sortBy=productName&sortOrder=asc
+  url: https://sb-ecom-8vsb.onrender.com/api/public/categories/1/product
   params:
     - name: pageNumber
       value: "0"
       type: query
+      disabled: true
     - name: pageSize
       value: "10"
       type: query
+      disabled: true
     - name: sortBy
       value: productName
       type: query
+      disabled: true
     - name: sortOrder
       value: asc
       type: query
+      disabled: true
   body:
     type: json
     data: ""

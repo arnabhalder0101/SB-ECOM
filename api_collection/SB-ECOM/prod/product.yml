@@ -10,10 +10,11 @@ http:
     type: json
     data: |-
       {
-        "productName": "Logitech keyboard Wired",
-        "productPrice": 3599.99,
-        "productQuantity": 20,
-        "productDiscount": 80
+        "productName": "VIVO T4X 5G - 8GB RAM 128GB STORAGE",
+        "productPrice": 35499.99,
+        "productQuantity": 60,
+        "productDiscount": 40,
+        "productDescription":"A Phone that makes you all rounder. Photography Done, Gaming Done, Binge Watch I got your back. Say the name Vivo T4X 5G"
       }
   auth: inherit
 
