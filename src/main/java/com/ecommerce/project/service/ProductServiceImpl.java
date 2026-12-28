@@ -39,6 +39,9 @@ public class ProductServiceImpl implements ProductService {
     @Value("${project.image}")
     String path = "images/";
 
+    @Value("${image.base.url}")
+    private String imageBaseUrl;
+
     @Override
     public ProductResponse getAllProducts(Integer pageNumber, Integer pageSize, String sortBy, String sortOrder) {
 
@@ -51,8 +54,11 @@ public class ProductServiceImpl implements ProductService {
 
         List<ProductDTO> productDTOS = productPage
                 .stream()
-                .map(p -> modelMapper.map(p, ProductDTO.class))
-                .toList();
+                .map(p -> {
+                    ProductDTO productDTO = modelMapper.map(p, ProductDTO.class);
+                    productDTO.setProductImage(constructImageUrl(p.getProductImage()));
+                    return productDTO;
+                }).toList();
 
         ProductResponse productResponse = new ProductResponse();
         productResponse.setContent(productDTOS);
@@ -238,6 +244,10 @@ public class ProductServiceImpl implements ProductService {
         Product updatedProduct = productRepository.save(existingProduct);
 
         return modelMapper.map(updatedProduct, ProductDTO.class);
+    }
+
+    private String constructImageUrl(String imageName){
+        return imageBaseUrl.endsWith("/") ? (imageBaseUrl+imageName) : (imageBaseUrl+"/"+imageName);
     }
 
 }

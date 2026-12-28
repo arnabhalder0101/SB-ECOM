@@ -5,20 +5,24 @@ info:
 
 http:
   method: GET
-  url: http://localhost:8080/api/public/product?pageNumber=1&pageSize=15&sortBy=productName&sortOrder=asc
+  url: http://localhost:8080/api/public/product
   params:
     - name: pageNumber
       value: "1"
       type: query
+      disabled: true
     - name: pageSize
       value: "15"
       type: query
+      disabled: true
     - name: sortBy
       value: productName
       type: query
+      disabled: true
     - name: sortOrder
       value: asc
       type: query
+      disabled: true
 
 settings:
   encodeUrl: true
