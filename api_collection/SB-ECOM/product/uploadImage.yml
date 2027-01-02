@@ -5,14 +5,14 @@ info:
 
 http:
   method: PUT
-  url: http://localhost:8080/api/admin/products/7/image
+  url: http://localhost:8080/api/admin/products/10/image
   body:
     type: multipart-form
     data:
       - name: image
         type: file
         value:
-          - C:\Users\Admin\Downloads\chinos.jpg
+          - C:\Users\Admin\Downloads\skillet.jpg
         contentType: image/jpeg
   auth:
     type: bearer

@@ -31,10 +31,13 @@ public class ProductController {
     public ProductResponse getAllProducts(@RequestParam(name = "pageNumber", required = false, defaultValue = AppConstants.PAGE_NUMBER) Integer pageNumber,
                                           @RequestParam(name = "pageSize", required = false, defaultValue = AppConstants.PAGE_SIZE) Integer pageSize,
                                           @RequestParam(name = "sortBy", required = false, defaultValue = AppConstants.SORT_PRODUCT_BY) String sortBy,
-                                          @RequestParam(name = "sortOrder", required = false, defaultValue = AppConstants.SORT_DIR) String sortOrder
+                                          @RequestParam(name = "sortOrder", required = false, defaultValue = AppConstants.SORT_DIR) String sortOrder,
+                                          @RequestParam(name = "keyword", required = false) String keyword,
+                                          @RequestParam(name = "category", required = false) String category
+
     ) {
 
-        ProductResponse productResponse = productService.getAllProducts(pageNumber, pageSize, sortBy, sortOrder);
+        ProductResponse productResponse = productService.getAllProducts(pageNumber, pageSize, sortBy, sortOrder, keyword, category);
 
         return productResponse;
     }
